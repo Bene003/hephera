@@ -12,6 +12,7 @@ import type { Locale } from "@/lib/i18n";
 import { serviceHref, type ServiceKey } from "@/lib/services";
 import { fichiersVille, lieuxVille, ordreVille, paliersVille, villeTextes, zonesVille, type LieuVille } from "@/lib/ville";
 import { Diagnostic } from "./diagnostic";
+import { LogosClients } from "./logos-clients";
 
 const CONFIG: ConfigVoyage = {
   ...fichiersVille,
@@ -81,8 +82,10 @@ export function Ville({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   const h = dict.hero;
   const titre = (
-    // On the left, as in the hero: the guide stands on the right of the first frame.
-    // Phones: the guide's head fills the middle of the vertical frame, the words sit on his jacket below.
+    <>
+    <LogosClients libelle={t.confiance} />
+    {/* On the left, as in the hero: the guide stands on the right of the first frame.
+        Phones: the guide's head fills the middle of the vertical frame, the words sit on his jacket below. */}
     <div className="relative mx-auto max-w-6xl translate-y-[44svh] text-left sm:px-8 md:translate-y-0">
       {/* A soft shadow behind the words on the light studio wall, never a box. */}
       <span aria-hidden className="absolute -inset-y-24 -left-40 w-[46rem] max-w-[120vw] bg-[radial-gradient(closest-side,rgba(7,7,10,0.5),transparent)]" />
@@ -96,6 +99,7 @@ export function Ville({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <span aria-hidden className="labs-defiler-trait ml-1 block h-10 w-px bg-linear-to-b from-ember-400 to-transparent" />
       </p>
     </div></div>
+    </>
   );
 
   return (
