@@ -5,8 +5,6 @@ import "../globals.css";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { Carte } from "@/components/carte";
-import { VolTour } from "@/components/vol-tour";
 import { getDictionary } from "@/lib/content";
 import { isLocale, locales, SITE_URL } from "@/lib/i18n";
 
@@ -75,7 +73,7 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${sora.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-ink-950">
+      <body className="flex min-h-full flex-col bg-white text-ink-950">
         {/* The page slides aside as one piece when the menu opens
             (see .page-shell in globals.css and SiteHeader). */}
         <div id="page-shell" className="page-shell flex flex-1 flex-col">
@@ -83,8 +81,6 @@ export default async function LocaleLayout({
           <main className="flex-1">{children}</main>
           <SiteFooter locale={locale} dict={dict} />
         </div>
-        <Carte locale={locale} />
-        <VolTour />
       </body>
     </html>
   );

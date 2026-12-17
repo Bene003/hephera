@@ -20,6 +20,16 @@
   --color-ember-600: #e2571e;
   --color-ember-700: #b83c14;
 
+  /* "Time" site: white page, green accent. */
+  --color-vert-50: #effcf4;
+  --color-vert-100: #d6f5e2;
+  --color-vert-300: #7fdca6;
+  --color-vert-400: #3fc37b;
+  --color-vert-500: #17a45d;
+  --color-vert-600: #0f854b;
+  --color-vert-700: #0c6a3d;
+  --color-vert-900: #073d24;
+
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
@@ -349,8 +359,8 @@ html {
 }
 
 body {
-  background-color: var(--color-ink-950);
-  color: var(--color-bone-100);
+  background-color: #ffffff;
+  color: var(--color-ink-950);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -539,7 +549,7 @@ body {
 .page-shell {
   position: relative;
   z-index: 10;
-  background: var(--color-ink-950);
+  background: #ffffff;
   transition:
     transform 550ms cubic-bezier(0.16, 1, 0.3, 1),
     border-radius 550ms ease,

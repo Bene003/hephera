@@ -1,8 +1,5 @@
 import { notFound } from "next/navigation";
-import { Ville } from "@/components/sections/ville/ville";
-import { Clients } from "@/components/sections/clients";
-import { KeyFigures } from "@/components/sections/key-figures";
-import { Faq } from "@/components/sections/faq";
+import { HeroTemps } from "@/components/sections/temps/hero-temps";
 import { getDictionary } from "@/lib/content";
 import { isLocale, SITE_URL, CONTACT_EMAIL } from "@/lib/i18n";
 
@@ -31,16 +28,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* The journey through the Hephera city (hero, services, method, Labs, contact),
-          then the sections that read best as a page. */}
-      <Ville locale={locale} dict={dict} />
-      <Clients dict={dict} />
-      <KeyFigures dict={dict} />
-      <Faq
-        eyebrow={dict.faq.eyebrow}
-        title={dict.faq.title}
-        items={dict.faq.items}
-      />
+      {/* The "time" site: the rest of the page comes once the hero is approved. */}
+      <HeroTemps locale={locale} />
     </>
   );
 }
