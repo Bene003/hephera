@@ -1066,3 +1066,90 @@ html[data-vol="plonge"] .page-shell {
 .jauge-temps { animation: jauge-temps 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
 @keyframes jauge-temps { from { width: 8%; } to { width: 86%; } }
 @media (prefers-reduced-motion: reduce) { .jauge-temps { animation: none; width: 86%; } }
+
+/* ── "Time" site: the magic layer ─────────────────────────────────────────── */
+
+/* Pipelines: a pulse passes from step to step, then the last step lights up. */
+.flux-etape { animation: flux-etape 4.2s ease-in-out infinite; animation-delay: calc(var(--k) * 0.45s); }
+.flux-fleche { display: inline-block; animation: flux-fleche 4.2s ease-in-out infinite; animation-delay: calc(var(--k) * 0.45s + 0.22s); }
+.flux-arrivee { animation: flux-arrivee 4.2s ease-out infinite; animation-delay: calc(var(--k) * 0.45s); }
+@keyframes flux-etape {
+  0%, 15%, 100% { border-color: #e7e5e4; background-color: #ffffff; color: #57534e; box-shadow: 0 0 0 0 rgba(23, 164, 93, 0); }
+  6% { border-color: #3fc37b; background-color: #effcf4; color: #0c6a3d; box-shadow: 0 0 0 4px rgba(23, 164, 93, 0.12); }
+}
+@keyframes flux-fleche {
+  0%, 15%, 100% { color: #d6d3d1; transform: translateX(0); }
+  7% { color: #17a45d; transform: translateX(2px); }
+}
+@keyframes flux-arrivee {
+  0%, 16%, 100% { box-shadow: 0 0 0 0 rgba(23, 164, 93, 0); transform: scale(1); }
+  5% { box-shadow: 0 0 0 6px rgba(23, 164, 93, 0.16); transform: scale(1.06); }
+}
+
+/* The grid that lights up around the cursor: green lines and glowing nodes. */
+.grille-vivante {
+  background-image:
+    radial-gradient(circle at 0 0, rgba(23, 164, 93, 0.75) 1.6px, transparent 2.4px),
+    linear-gradient(rgba(23, 164, 93, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 164, 93, 0.28) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), black, transparent 72%);
+  mask-image: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), black, transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flux-etape, .flux-fleche, .flux-arrivee { animation: none; }
+}
+
+/* Agent console: blinking caret, pulsing pause sign, and the approve button calling for a click. */
+.console-curseur { animation: console-curseur 1s steps(1) infinite; }
+@keyframes console-curseur { 50% { opacity: 0; } }
+.console-pulse { animation: console-pulse 1.4s ease-in-out infinite; }
+@keyframes console-pulse { 50% { opacity: 0.35; } }
+.console-appel { animation: console-appel 1.8s ease-out infinite; }
+@keyframes console-appel {
+  0% { box-shadow: 0 0 0 0 rgba(23, 164, 93, 0.45); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(23, 164, 93, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .console-curseur, .console-pulse, .console-appel { animation: none; }
+}
+
+/* Calculator sliders: a green filled track and a round white knob. */
+.curseur {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #17a45d var(--p, 50%), #e7e5e4 var(--p, 50%));
+  cursor: pointer;
+}
+.curseur::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #0f854b;
+  box-shadow: 0 6px 16px -6px rgba(15, 133, 75, 0.7);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+.curseur::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #0f854b;
+  box-shadow: 0 6px 16px -6px rgba(15, 133, 75, 0.7);
+  cursor: grab;
+}
+.curseur:active::-webkit-slider-thumb { transform: scale(1.15); cursor: grabbing; }
+.curseur:focus-visible { outline: 2px solid #3fc37b; outline-offset: 6px; }
+
+/* Calculator: each week square pops in when it appears. */
+.case-semaine { animation: case-semaine 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes case-semaine { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .case-semaine { animation: none; } }

@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AppelFinal, BoutonVert, Entete, Flux } from "@/components/sections/temps/ui-temps";
+import { GrilleVivante } from "@/components/sections/temps/magie";
+import { SectionConsoleAgent } from "@/components/sections/temps/console-agent";
+import { SectionCalculateur } from "@/components/sections/temps/calculateur";
 import { isLocale, locales } from "@/lib/i18n";
 import {
   fichesServices,
@@ -89,6 +92,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(7,7,10,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(7,7,10,0.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_75%_30%,black,transparent_70%)]"
         />
+        <GrilleVivante />
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1.3fr_1fr] md:items-end">
           <div>
             <nav aria-label="Fil d'Ariane" className="font-mono text-xs text-stone-500">
@@ -207,6 +211,10 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/servi
           </div>
         </div>
       </section>
+
+      {/* The live demo where it says the most */}
+      {s === "agents" && <SectionConsoleAgent locale={locale} />}
+      {s === "automatisation" && <SectionCalculateur locale={locale} />}
 
       {/* Other services */}
       <section className="border-t border-stone-200 bg-white py-16">

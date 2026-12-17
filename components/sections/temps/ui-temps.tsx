@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONTACT_EMAIL, type Locale } from "@/lib/i18n";
+import { TexteDecode } from "./magie";
 
 /** Shared pieces of the "time" site: section heading, green button, tiny pipeline, last call. */
 
@@ -15,7 +16,9 @@ export function Entete({
   const Titre = niveau;
   return (
     <div className="max-w-2xl">
-      <p className="font-mono text-xs uppercase tracking-[0.22em] text-vert-600">{surtitre}</p>
+      <p className="font-mono text-xs uppercase tracking-[0.22em] text-vert-600">
+        <TexteDecode texte={surtitre} />
+      </p>
       <Titre
         className={`mt-4 font-display font-semibold leading-tight tracking-tight text-ink-950 ${
           niveau === "h1" ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"
@@ -38,28 +41,36 @@ export function BoutonVert({ href, children }: { href: string; children: React.R
   );
 }
 
-/** A flow drawn as a tiny pipeline: grey steps, the last one green. */
+/**
+ * A flow drawn as a tiny pipeline: grey steps, the last one green. A pulse runs through the
+ * steps in turn, like data passing from one tool to the next (globals.css, .flux-*).
+ */
 export function Flux({ etapes }: { etapes: readonly string[] }) {
   return (
     <ol className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-stone-50 p-3 font-mono text-[0.7rem]">
-      {etapes.map((etape, k) => (
-        <li key={etape} className="flex items-center gap-1.5">
-          <span
-            className={`rounded-md border px-2 py-1 ${
-              k === etapes.length - 1
-                ? "border-vert-300 bg-vert-50 text-vert-700"
-                : "border-stone-200 bg-white text-stone-600"
-            }`}
-          >
-            {etape}
-          </span>
-          {k < etapes.length - 1 && (
-            <span aria-hidden className="text-stone-300">
-              →
+      {etapes.map((etape, k) => {
+        const derniere = k === etapes.length - 1;
+        const decalage = { "--k": k } as React.CSSProperties;
+        return (
+          <li key={etape} className="flex items-center gap-1.5">
+            <span
+              style={decalage}
+              className={`rounded-md border px-2 py-1 ${
+                derniere
+                  ? "flux-arrivee border-vert-300 bg-vert-50 text-vert-700"
+                  : "flux-etape border-stone-200 bg-white text-stone-600"
+              }`}
+            >
+              {etape}
             </span>
-          )}
-        </li>
-      ))}
+            {!derniere && (
+              <span aria-hidden style={decalage} className="flux-fleche text-stone-300">
+                →
+              </span>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { AppelFinal, BoutonVert } from "@/components/sections/temps/ui-temps";
+import { GrilleVivante, TexteDecode } from "@/components/sections/temps/magie";
 import { aPropos } from "@/lib/a-propos";
 import type { Locale } from "@/lib/i18n";
 
@@ -15,9 +16,12 @@ export function APropos({ locale }: { locale: Locale }) {
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(7,7,10,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(7,7,10,0.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_75%_40%,black,transparent_70%)]"
         />
+        <GrilleVivante />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-vert-600">{t.eyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-vert-600">
+              <TexteDecode texte={t.eyebrow} />
+            </p>
             <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-balance text-ink-950 sm:text-5xl">
               {t.title} <span className="text-vert-600">{t.titleAccent}</span>
             </h1>

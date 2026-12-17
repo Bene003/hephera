@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AppelFinal, Entete, Flux } from "@/components/sections/temps/ui-temps";
+import { GrilleVivante } from "@/components/sections/temps/magie";
 import { isLocale, locales } from "@/lib/i18n";
 import { fichesServices, lienService, servicesTemps } from "@/lib/services-temps";
 
@@ -56,6 +57,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(7,7,10,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(7,7,10,0.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_70%_20%,black,transparent_70%)]"
         />
+        <GrilleVivante />
         <div className="mx-auto max-w-6xl px-5 pb-10 pt-16 sm:px-8 sm:pt-24">
           <Entete surtitre={t.surtitre} titre={t.titre} niveau="h1" />
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-600">{t.intro}</p>

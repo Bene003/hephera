@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CONTACT_EMAIL, type Locale } from "@/lib/i18n";
 import { lienService, servicesTemps, fichesServices } from "@/lib/services-temps";
 import { AppelFinal, Entete, Flux } from "./ui-temps";
+import { SectionConsoleAgent } from "./console-agent";
+import { SectionCalculateur } from "./calculateur";
 
 /**
  * The rest of the "time" home page, under the hourglass hero: what gets automated, how it goes,
@@ -273,8 +275,11 @@ export function SectionsTemps({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* An agent at work, live */}
+      <SectionConsoleAgent locale={locale} />
+
       {/* How it works */}
-      <section id="methode" className="scroll-mt-20 border-y border-stone-200 bg-stone-50/70 py-20 sm:py-28">
+      <section id="methode" className="scroll-mt-20 bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Entete surtitre={t.methode.surtitre} titre={t.methode.titre} />
           <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
@@ -295,6 +300,9 @@ export function SectionsTemps({ locale }: { locale: Locale }) {
           </ol>
         </div>
       </section>
+
+      {/* The visitor's own number */}
+      <SectionCalculateur locale={locale} />
 
       {/* Proof */}
       <section id="preuves" className="scroll-mt-20 bg-white py-20 sm:py-28">
