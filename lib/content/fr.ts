@@ -5,7 +5,7 @@ export const fr = {
     title: "Hephera — Automatisation et agents IA | Rendez des heures à votre équipe",
     description:
       "Automatisations, agents IA et intégrations pour les PME du Québec : relances, saisies, copier-coller et rapports se font tout seuls. Votre équipe retrouve son temps.",
-    ogAlt: "Hephera — studio numérique",
+    ogAlt: "Hephera : automatisation et agents IA. Vos heures filent, je les fais remonter.",
   },
 
   nav: {

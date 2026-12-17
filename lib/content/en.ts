@@ -5,7 +5,7 @@ export const en: Dictionary = {
     title: "Hephera — Automation and AI agents | Give your team its hours back",
     description:
       "Automations, AI agents and integrations for businesses: follow-ups, data entry, copy-paste and reports run on their own. Your team gets its time back.",
-    ogAlt: "Hephera — digital studio",
+    ogAlt: "Hephera: automation and AI agents. Your hours slip away, I bring them back.",
   },
 
   nav: {
