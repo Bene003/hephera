@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { locales, SITE_URL } from "@/lib/i18n";
-import { serviceKeys, serviceSlugs } from "@/lib/services";
+import { servicesTemps, slugsServices } from "@/lib/services-temps";
 import { aProposSlug } from "@/lib/a-propos-slug";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
       },
       {
-        url: `${SITE_URL}/${locale}/labs`,
+        url: `${SITE_URL}/${locale}/services`,
         lastModified,
         changeFrequency: "monthly",
         priority: 0.8,
@@ -35,9 +35,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     );
 
-    for (const key of serviceKeys) {
+    for (const key of servicesTemps) {
       entries.push({
-        url: `${SITE_URL}/${locale}/services/${serviceSlugs[locale][key]}`,
+        url: `${SITE_URL}/${locale}/services/${slugsServices[locale][key]}`,
         lastModified,
         changeFrequency: "monthly",
         priority: 0.8,

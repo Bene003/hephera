@@ -43,6 +43,22 @@ export function SiteHeader({ locale, nav }: Props) {
           <Wordmark className="!text-ink-950" />
         </Link>
 
+        <nav aria-label="Navigation" className="ml-auto mr-4 hidden items-center gap-1 sm:flex">
+          {[
+            { href: `/${locale}/services`, label: "Services" },
+            { href: locale === "fr" ? "/fr/a-propos" : "/en/about", label: locale === "fr" ? "À propos" : "About" },
+          ].map((lien) => (
+            <Link
+              key={lien.href}
+              href={lien.href}
+              className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-medium transition-colors hover:text-vert-700 ${
+                pathname.startsWith(lien.href) ? "text-vert-700" : "text-stone-600"
+              }`}
+            >
+              {lien.label}
+            </Link>
+          ))}
+        </nav>
         <div className="flex items-center gap-2">
           <Link
             href={`/${locale}/contact`}

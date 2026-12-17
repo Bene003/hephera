@@ -16,13 +16,16 @@
  * Every logo is shown white, so a light logo, a dark one and a coloured one read
  * as one family on the grey wall.
  */
-export type LogoClient = { nom: string; src: string; largeur: number };
+/** `gris`: a detailed colour logo, shown in grey instead of as a flat silhouette. */
+export type LogoClient = { nom: string; src: string; largeur: number; gris?: boolean };
 
 export const LOGOS_CLIENTS: LogoClient[] = [
-  { nom: "TVA", src: "/clients/tva.svg", largeur: 74 },
+  { nom: "LCN", src: "/clients/lcn.svg", largeur: 80 },
   { nom: "Superflux", src: "/clients/superflux.webp", largeur: 52 },
   { nom: "361 Studios", src: "/clients/361-studios.webp", largeur: 104 },
   { nom: "DeezShop", src: "/clients/deezshop.svg", largeur: 128 },
+  { nom: "Dany Game Collection", src: "/clients/dany-game-collection.webp", largeur: 84, gris: true },
+  { nom: "Pop’nDance", src: "/clients/popndance.svg", largeur: 200 },
 ];
 
 export function LogosClients({ libelle }: { libelle: string }) {

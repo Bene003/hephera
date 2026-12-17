@@ -1,236 +1,241 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 
-import { Faq } from "@/components/sections/faq";
-import { FinalCta } from "@/components/sections/final-cta";
-import { ServiceProblems } from "@/components/sections/service-problems";
-import { Icon } from "@/components/icons";
-import { Reveal } from "@/components/reveal";
-import {
-  ButtonLink,
-  Container,
-  Eyebrow,
-  ForgeGlow,
-  SectionHeading,
-} from "@/components/ui";
-import { ServiceHeroLoop } from "@/components/ui/service-hero-loop";
-import { getDictionary } from "@/lib/content";
+import { AppelFinal, BoutonVert, Entete, Flux } from "@/components/sections/temps/ui-temps";
 import { isLocale, locales } from "@/lib/i18n";
 import {
-  serviceHref,
-  serviceKeyFromSlug,
-  serviceKeys,
-  serviceSlugs,
-} from "@/lib/services";
+  fichesServices,
+  lienService,
+  serviceDepuisSlug,
+  servicesTemps,
+  slugsServices,
+} from "@/lib/services-temps";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
-    serviceKeys.map((key) => ({ locale, slug: serviceSlugs[locale][key] })),
+    servicesTemps.map((s) => ({ locale, slug: slugsServices[locale][s] })),
   );
 }
+export const dynamicParams = false;
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/services/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-
-  const key = serviceKeyFromSlug(locale, slug);
-  if (!key) return {};
-
-  const service = getDictionary(locale).serviceContent[key];
-
+  const s = serviceDepuisSlug(locale, slug);
+  if (!s) return {};
+  const f = fichesServices[locale][s];
   return {
-    title: `${service.name} — ${service.tagline}`,
-    description: service.short,
+    title: `${f.nom} · ${f.accroche}`,
+    description: f.intro,
     alternates: {
       canonical: `/${locale}/services/${slug}`,
       languages: {
-        fr: `/fr/services/${serviceSlugs.fr[key]}`,
-        en: `/en/services/${serviceSlugs.en[key]}`,
+        fr: `/fr/services/${slugsServices.fr[s]}`,
+        en: `/en/services/${slugsServices.en[s]}`,
       },
     },
   };
 }
 
-export default async function ServiceDetailPage({
-  params,
-}: PageProps<"/[locale]/services/[slug]">) {
+const LIBELLES = {
+  fr: {
+    services: "Services",
+    cta: "Réserver un appel de 20 min",
+    regle: "Ce que ça règle",
+    regleTitre: "Vous vous reconnaissez ?",
+    livre: "Ce que je mets en place",
+    livreTitre: "Concrètement, vous recevez",
+    exemples: "Exemples",
+    exemplesTitre: "À quoi ça ressemble",
+    outils: "Avec quoi",
+    methode: "Comment ça se passe",
+    etapes: ["Appel de 20 min", "Diagnostic chiffré", "Mise en place et formation"],
+    autres: "Les autres services",
+  },
+  en: {
+    services: "Services",
+    cta: "Book a 20-min call",
+    regle: "What it fixes",
+    regleTitre: "Sound familiar?",
+    livre: "What I set up",
+    livreTitre: "In practice, you get",
+    exemples: "Examples",
+    exemplesTitre: "What it looks like",
+    outils: "With what",
+    methode: "How it works",
+    etapes: ["20-min call", "Costed diagnosis", "Build and training"],
+    autres: "Other services",
+  },
+} as const;
+
+export default async function ServicePage({ params }: PageProps<"/[locale]/services/[slug]">) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
+  const s = serviceDepuisSlug(locale, slug);
+  if (!s) notFound();
 
-  const key = serviceKeyFromSlug(locale, slug);
-  if (!key) notFound();
-
-  const dict = getDictionary(locale);
-  const service = dict.serviceContent[key];
-  const labels = dict.serviceDetail;
-  const others = serviceKeys.filter((other) => other !== key);
+  const f = fichesServices[locale][s];
+  const l = LIBELLES[locale];
+  const autres = servicesTemps.filter((x) => x !== s);
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-white/8">
-        <ForgeGlow />
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden border-b border-stone-200 bg-white">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-anvil [mask-image:radial-gradient(ellipse_60%_60%_at_50%_20%,black,transparent)]"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(7,7,10,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(7,7,10,0.06)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_75%_30%,black,transparent_70%)]"
         />
-        <Container className="relative pt-16 pb-20 sm:pt-20 sm:pb-24">
-          <Link
-            href={`/${locale}#services`}
-            className="inline-flex items-center gap-2 text-xs tracking-wide text-bone-500 transition-colors hover:text-ember-300"
-          >
-            <ArrowLeft className="size-3.5" />
-            {labels.backToServices}
-          </Link>
-
-          {/* The loop stays after the copy in DOM order: at `lg` the grid puts
-              it on the right, below that it is hidden. No `order` juggling, and
-              the <h1> keeps its place as the first thing announced. */}
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_16rem]">
-            <div className="max-w-3xl">
-              <span className="inline-flex size-12 items-center justify-center rounded-xl border border-ember-500/25 bg-ember-500/10 text-ember-400">
-                <Icon name={service.icon} className="size-6" />
-              </span>
-              <h1 className="mt-7 font-display text-4xl leading-[1.1] font-semibold text-balance text-bone-50 sm:text-5xl">
-                {service.name}
-              </h1>
-              <p className="mt-3 font-display text-lg text-ember-400">
-                {service.tagline}
-              </p>
-              <p className="mt-6 text-[1.05rem] leading-relaxed text-bone-300">
-                {service.intro}
-              </p>
-
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href={`/${locale}/contact`} withArrow>
-                  {dict.nav.cta}
-                </ButtonLink>
-              </div>
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1.3fr_1fr] md:items-end">
+          <div>
+            <nav aria-label="Fil d'Ariane" className="font-mono text-xs text-stone-500">
+              <Link href={`/${locale}/services`} className="hover:text-vert-700">
+                {l.services}
+              </Link>{" "}
+              / <span className="text-vert-600">{f.nom}</span>
+            </nav>
+            <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink-950 sm:text-6xl">
+              {f.nom}
+            </h1>
+            <p className="mt-4 font-display text-2xl font-medium leading-snug text-vert-600 sm:text-3xl">
+              {f.accroche}
+            </p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-600">{f.intro}</p>
+            <div className="mt-9">
+              <BoutonVert href={`/${locale}/contact`}>{l.cta}</BoutonVert>
             </div>
-
-            <ServiceHeroLoop kind={key} />
           </div>
-        </Container>
+          {/* What you get back, with the first example as a tiny pipeline */}
+          <div className="rounded-3xl border border-stone-200 bg-white/80 p-6 shadow-[0_30px_80px_-50px_rgba(7,7,10,0.35)] backdrop-blur-sm">
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-stone-500">{f.gain}</p>
+            <div className="mt-5 h-2 overflow-hidden rounded-full bg-stone-100">
+              <div className="jauge-temps h-full rounded-full bg-gradient-to-r from-vert-300 to-vert-600" />
+            </div>
+            <div className="mt-6">
+              <Flux etapes={f.exemples[0].flux} />
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section className="py-24 sm:py-28">
-        <Container>
-          <Reveal>
-            <SectionHeading title={labels.includedTitle} />
-          </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            {service.included.map((item, index) => (
-              <Reveal key={item.title} delay={index * 80}>
-                <div className="card-forge h-full rounded-2xl p-7">
-                  <h3 className="font-display text-lg font-semibold text-bone-50">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-bone-300">
-                    {item.description}
-                  </p>
+      {/* Problems */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 md:grid-cols-[1fr_1.3fr]">
+          <Entete surtitre={l.regle} titre={l.regleTitre} />
+          <ul className="grid gap-3">
+            {f.problemes.map((p) => (
+              <li
+                key={p}
+                className="flex gap-3 rounded-2xl border border-stone-200 bg-stone-50/60 px-5 py-4 text-[0.95rem] leading-relaxed text-stone-700"
+              >
+                <span aria-hidden className="font-mono text-stone-400">
+                  ·
+                </span>
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Deliverables */}
+      <section className="border-y border-stone-200 bg-stone-50/70 py-20 sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 md:grid-cols-[1fr_1.3fr]">
+          <Entete surtitre={l.livre} titre={l.livreTitre} />
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {f.livrables.map((x) => (
+              <li key={x} className="rounded-2xl border border-vert-100 bg-white p-5">
+                <span
+                  aria-hidden
+                  className="flex size-7 items-center justify-center rounded-full bg-vert-50 font-mono text-sm text-vert-700"
+                >
+                  ✓
+                </span>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-stone-700">{x}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Examples, tools, method */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Entete surtitre={l.exemples} titre={l.exemplesTitre} />
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {f.exemples.map((e) => (
+              <article key={e.titre} className="flex flex-col rounded-3xl border border-stone-200 p-6">
+                <h3 className="font-display text-xl font-semibold text-ink-950">{e.titre}</h3>
+                <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-stone-600">{e.texte}</p>
+                <div className="mt-6">
+                  <Flux etapes={e.flux} />
                 </div>
-              </Reveal>
+              </article>
             ))}
           </div>
-        </Container>
-      </section>
 
-      <ServiceProblems serviceKey={key} dict={dict} />
-
-      <section className="border-y border-white/8 bg-ink-900/40 py-24 sm:py-28">
-        <Container>
-          <div className="grid gap-14 lg:grid-cols-2">
-            <Reveal>
-              <Eyebrow>{service.name}</Eyebrow>
-              <h2 className="mt-5 font-display text-3xl leading-[1.15] font-semibold text-balance text-bone-50 sm:text-4xl">
-                {labels.outcomesTitle}
-              </h2>
-              <ul className="mt-8 space-y-4">
-                {service.outcomes.map((outcome) => (
-                  <li key={outcome} className="flex items-start gap-3">
-                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-ember-500/15 text-ember-400">
-                      <Check className="size-3" strokeWidth={3} />
-                    </span>
-                    <span className="text-bone-200">{outcome}</span>
+          <div className="mt-14 grid gap-10 border-t border-stone-200 pt-10 md:grid-cols-2">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-stone-500">{l.outils}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {f.outils.map((o) => (
+                  <li
+                    key={o}
+                    className="rounded-full border border-stone-200 px-3 py-1.5 font-mono text-xs text-stone-600"
+                  >
+                    {o}
                   </li>
                 ))}
               </ul>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <h2 className="font-display text-xl font-semibold text-bone-50">
-                {labels.processTitle}
-              </h2>
-              <ol className="mt-8 space-y-px overflow-hidden rounded-2xl border border-white/8 bg-white/8">
-                {service.process.map((step, index) => (
-                  <li key={step.title} className="bg-ink-950 p-6">
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-display text-sm font-semibold text-ember-500/70">
-                        0{index + 1}
-                      </span>
-                      <div>
-                        <h3 className="font-display font-semibold text-bone-50">
-                          {step.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-bone-300">
-                          {step.description}
-                        </p>
-                      </div>
-                    </div>
+            </div>
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-stone-500">{l.methode}</p>
+              <ol className="mt-4 space-y-2">
+                {l.etapes.map((e, i) => (
+                  <li key={e} className="flex items-center gap-3 text-[0.95rem] text-stone-700">
+                    <span className="flex size-7 items-center justify-center rounded-full border border-vert-300 font-mono text-xs text-vert-700">
+                      {i + 1}
+                    </span>
+                    {e}
                   </li>
                 ))}
               </ol>
-            </Reveal>
+            </div>
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="py-24 sm:py-28">
-        <Container>
-          <Faq title={labels.faqTitle} items={service.faq} bare />
-        </Container>
-      </section>
-
-      <section className="border-t border-white/8 py-20">
-        <Container>
-          <Reveal>
-            <h2 className="font-display text-xs font-semibold tracking-[0.18em] text-bone-500 uppercase">
-              {labels.otherServices}
-            </h2>
-          </Reveal>
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
-            {others.map((other, index) => (
-              <Reveal key={other} delay={index * 80}>
-                <Link
-                  href={serviceHref(locale, other)}
-                  className="card-forge group flex h-full flex-col rounded-2xl p-6"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="inline-flex size-10 items-center justify-center rounded-xl border border-ember-500/25 bg-ember-500/10 text-ember-400">
-                      <Icon
-                        name={dict.serviceContent[other].icon}
-                        className="size-4.5"
-                      />
-                    </span>
-                    <ArrowUpRight className="size-4 text-bone-500 transition-colors group-hover:text-ember-400" />
-                  </div>
-                  <h3 className="mt-5 font-display font-semibold text-bone-50">
-                    {dict.serviceContent[other].name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-bone-500">
-                    {dict.serviceContent[other].short}
-                  </p>
-                </Link>
-              </Reveal>
+      {/* Other services */}
+      <section className="border-t border-stone-200 bg-white py-16">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-stone-500">{l.autres}</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {autres.map((x) => (
+              <Link
+                key={x}
+                href={lienService(locale, x)}
+                className="group rounded-2xl border border-stone-200 p-5 transition-colors hover:border-vert-400"
+              >
+                <p className="flex items-center justify-between font-display text-lg font-semibold text-ink-950">
+                  {fichesServices[locale][x].nom}
+                  <span
+                    aria-hidden
+                    className="text-stone-400 transition-transform group-hover:translate-x-1 group-hover:text-vert-600"
+                  >
+                    →
+                  </span>
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-stone-600">{fichesServices[locale][x].court}</p>
+              </Link>
             ))}
           </div>
-        </Container>
+        </div>
       </section>
 
-      <FinalCta locale={locale} dict={dict} />
+      <AppelFinal locale={locale} />
     </>
   );
 }

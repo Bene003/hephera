@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CONTACT_EMAIL, type Locale } from "@/lib/i18n";
+import { lienService, servicesTemps, fichesServices } from "@/lib/services-temps";
+import { AppelFinal, Entete, Flux } from "./ui-temps";
 
 /**
  * The rest of the "time" home page, under the hourglass hero: what gets automated, how it goes,
@@ -71,10 +73,10 @@ const TEXTES = {
             "L'adresse d'un site devient une publicité animée aux couleurs de la marque, sans monteur ni agence.",
         },
         {
-          nom: "Superflux",
-          type: "Client",
+          nom: "Sites clients",
+          type: "Clients",
           texte:
-            "Site bilingue français et anglais pour une agence de marketing B2B, pensé pour attirer des clients.",
+            "Superflux, Dany Game Collection, Pop’nDance et d'autres : des sites rapides, bilingues au besoin, branchés sur les outils de chaque client.",
         },
       ],
     },
@@ -181,9 +183,10 @@ const TEXTES = {
           texte: "A website address becomes an animated ad in the brand's colours, with no editor and no agency.",
         },
         {
-          nom: "Superflux",
-          type: "Client",
-          texte: "A bilingual French and English website for a B2B marketing agency, built to bring in clients.",
+          nom: "Client sites",
+          type: "Clients",
+          texte:
+            "Superflux, Dany Game Collection, Pop’nDance and more: fast sites, bilingual when needed, plugged into each client's tools.",
         },
       ],
     },
@@ -230,17 +233,6 @@ const TEXTES = {
   },
 } as const;
 
-function Entete({ surtitre, titre }: { surtitre: string; titre: string }) {
-  return (
-    <div className="max-w-2xl">
-      <p className="font-mono text-xs uppercase tracking-[0.22em] text-vert-600">{surtitre}</p>
-      <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-ink-950 sm:text-4xl">
-        {titre}
-      </h2>
-    </div>
-  );
-}
-
 export function SectionsTemps({ locale }: { locale: Locale }) {
   const t = TEXTES[locale];
 
@@ -259,31 +251,25 @@ export function SectionsTemps({ locale }: { locale: Locale }) {
                 <p className="font-mono text-xs text-stone-400">0{i + 1}</p>
                 <h3 className="mt-3 font-display text-xl font-semibold text-ink-950">{c.titre}</h3>
                 <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-stone-600">{c.texte}</p>
-                {/* The flow, as a tiny pipeline */}
-                <ol className="mt-6 flex flex-wrap items-center gap-1.5 rounded-2xl bg-stone-50 p-3 font-mono text-[0.7rem]">
-                  {c.flux.map((etape, k) => (
-                    <li key={etape} className="flex items-center gap-1.5">
-                      <span
-                        className={`rounded-md border px-2 py-1 ${
-                          k === c.flux.length - 1
-                            ? "border-vert-300 bg-vert-50 text-vert-700"
-                            : "border-stone-200 bg-white text-stone-600"
-                        }`}
-                      >
-                        {etape}
-                      </span>
-                      {k < c.flux.length - 1 && (
-                        <span aria-hidden className="text-stone-300">
-                          →
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ol>
+                <div className="mt-6">
+                  <Flux etapes={c.flux} />
+                </div>
               </article>
             ))}
           </div>
           <p className="mt-8 font-mono text-xs text-stone-500">{t.auto.note}</p>
+          <ul className="mt-10 flex flex-wrap gap-3">
+            {servicesTemps.map((s) => (
+              <li key={s}>
+                <Link
+                  href={lienService(locale, s)}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-stone-200 px-4 text-sm font-medium text-ink-950 transition-colors hover:border-vert-400 hover:text-vert-700"
+                >
+                  {fichesServices[locale][s].nom} <span aria-hidden>→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -357,33 +343,7 @@ export function SectionsTemps({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Last call */}
-      <section className="px-5 pb-20 sm:px-8 sm:pb-28">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-vert-900 px-6 py-16 text-center sm:px-12 sm:py-20">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
-          />
-          <h2 className="relative mx-auto max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
-            {t.fin.titre}
-          </h2>
-          <p className="relative mx-auto mt-5 max-w-xl text-lg text-vert-100/80">{t.fin.texte}</p>
-          <div className="relative mt-9 flex flex-col items-center gap-4">
-            <Link
-              href={`/${locale}/contact`}
-              className="inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-semibold text-vert-900 transition-colors hover:bg-vert-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {t.fin.cta}
-            </Link>
-            <p className="font-mono text-xs text-vert-100/70">
-              {t.fin.ou}{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 hover:text-white">
-                {CONTACT_EMAIL}
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
+      <AppelFinal locale={locale} />
     </>
   );
 }
@@ -393,7 +353,7 @@ export function PiedTemps({ locale }: { locale: Locale }) {
   const t = TEXTES[locale].pied;
   return (
     <footer className="mt-auto border-t border-stone-200 bg-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.6fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
           <Link href={`/${locale}`} className="font-display text-[1.05rem] font-semibold uppercase tracking-[0.22em] text-ink-950">
             Hephera
@@ -401,6 +361,20 @@ export function PiedTemps({ locale }: { locale: Locale }) {
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-stone-500">{t.phrase}</p>
         </div>
         <ul className="space-y-2.5 text-sm">
+          {servicesTemps.map((sv) => (
+            <li key={sv}>
+              <Link href={lienService(locale, sv)} className="text-stone-600 transition-colors hover:text-vert-700">
+                {fichesServices[locale][sv].nom}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="space-y-2.5 text-sm">
+          <li>
+            <Link href={locale === "fr" ? "/fr/a-propos" : "/en/about"} className="text-stone-600 transition-colors hover:text-vert-700">
+              {locale === "fr" ? "À propos" : "About"}
+            </Link>
+          </li>
           {t.liens.map((l) => (
             <li key={l.ancre}>
               <Link href={`/${locale}${l.ancre}`} className="text-stone-600 transition-colors hover:text-vert-700">

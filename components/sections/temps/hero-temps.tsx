@@ -314,7 +314,7 @@ export function HeroTemps({ locale }: { locale: Locale }) {
                     <img
                       src={l.src}
                       alt={tour > 0 ? "" : l.nom}
-                      className="h-auto max-h-8 max-w-none object-contain brightness-0"
+                      className={`h-auto max-w-none object-contain ${l.gris ? "max-h-14 grayscale contrast-125" : "max-h-8 brightness-0"}`}
                       style={{ width: Math.round(l.largeur * 0.7) }}
                     />
                   </li>

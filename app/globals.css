@@ -1061,3 +1061,8 @@ html[data-vol="plonge"] .page-shell {
 .banderole:hover .banderole-piste { animation-play-state: paused; }
 @keyframes banderole { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .banderole-piste { animation: none; } }
+
+/* Service pages: the "hours given back" gauge fills once. */
+.jauge-temps { animation: jauge-temps 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+@keyframes jauge-temps { from { width: 8%; } to { width: 86%; } }
+@media (prefers-reduced-motion: reduce) { .jauge-temps { animation: none; width: 86%; } }
