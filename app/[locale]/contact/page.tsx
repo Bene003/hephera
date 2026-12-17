@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Clock, Mail, MapPin } from "lucide-react";
 
 import { ContactForm } from "@/components/contact-form";
-import { Container, Eyebrow, ForgeGlow } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { getDictionary } from "@/lib/content";
 import { CONTACT_EMAIL, isLocale, locales } from "@/lib/i18n";
 
@@ -57,34 +57,33 @@ export default async function ContactPage({
   ];
 
   return (
-    <section className="relative overflow-hidden">
-      <ForgeGlow />
+    <section className="relative overflow-hidden bg-white">
       <Container className="relative py-20 sm:py-24">
         <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Eyebrow>{contact.eyebrow}</Eyebrow>
-            <h1 className="mt-5 font-display text-4xl leading-[1.1] font-semibold text-balance text-bone-50 sm:text-5xl">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-vert-600">{contact.eyebrow}</p>
+            <h1 className="mt-5 font-display text-4xl leading-[1.1] font-semibold text-balance text-ink-950 sm:text-5xl">
               {contact.title}
             </h1>
-            <p className="mt-5 leading-relaxed text-bone-300">
+            <p className="mt-5 leading-relaxed text-stone-600">
               {contact.subtitle}
             </p>
 
             <dl className="mt-10 space-y-6">
               {info.map((item) => (
                 <div key={item.label} className="flex items-start gap-4">
-                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-ember-500/25 bg-ember-500/10 text-ember-400">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-vert-300 bg-vert-50 text-vert-700">
                     <item.icon className="size-4.5" strokeWidth={1.6} />
                   </span>
                   <div>
-                    <dt className="text-xs font-medium tracking-[0.14em] text-bone-500 uppercase">
+                    <dt className="text-xs font-medium tracking-[0.14em] text-stone-500 uppercase">
                       {item.label}
                     </dt>
-                    <dd className="mt-1 text-bone-100">
+                    <dd className="mt-1 text-ink-950">
                       {item.href ? (
                         <a
                           href={item.href}
-                          className="transition-colors hover:text-ember-300"
+                          className="transition-colors hover:text-vert-700"
                         >
                           {item.value}
                         </a>

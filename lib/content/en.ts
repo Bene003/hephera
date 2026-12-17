@@ -2,9 +2,9 @@ import type { Dictionary } from "./fr";
 
 export const en: Dictionary = {
   meta: {
-    title: "Hephera — Digital studio | Websites, SEO and automation",
+    title: "Hephera — Automation and AI agents | Give your team its hours back",
     description:
-      "Digital studio: websites, SEO and automation. Tools that bring customers in and give your team its hours back.",
+      "Automations, AI agents and integrations for businesses: follow-ups, data entry, copy-paste and reports run on their own. Your team gets its time back.",
     ogAlt: "Hephera — digital studio",
   },
 
@@ -281,9 +281,9 @@ export const en: Dictionary = {
 
   contact: {
     eyebrow: "Contact",
-    title: "Let's start your project",
+    title: "Let's book 20 minutes",
     subtitle:
-      "Tell us about your situation in a few lines. We reply within one business day.",
+      "Tell me in a few lines what eats your team's time. I'll reply to set up the call.",
     info: {
       emailLabel: "Email",
       locationLabel: "Location",
@@ -300,10 +300,9 @@ export const en: Dictionary = {
       companyPlaceholder: "Your company name",
       subject: "What do you need?",
       subjectOptions: [
-        "Web development",
-        "SEO",
-        "Automation & AI",
-        "Consulting",
+        "Automate one specific task",
+        "Set up an AI agent",
+        "Diagnose my team's time",
         "Something else",
       ],
       budget: "Budget range (optional)",
@@ -316,7 +315,7 @@ export const en: Dictionary = {
       ],
       message: "Your message",
       messagePlaceholder:
-        "Tell us about your business, your goal and your timeline…",
+        "Which tasks come back every week? How many people handle them?",
       submit: "Send request",
       submitting: "Sending…",
       success: "Message received. We'll get back to you within a business day.",

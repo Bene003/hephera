@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { HeroTemps } from "@/components/sections/temps/hero-temps";
+import { SectionsTemps } from "@/components/sections/temps/sections-temps";
 import { getDictionary } from "@/lib/content";
 import { isLocale, SITE_URL, CONTACT_EMAIL } from "@/lib/i18n";
 
@@ -28,8 +29,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* The "time" site: the rest of the page comes once the hero is approved. */}
+      {/* The "time" site: the hourglass hero, then the page. */}
       <HeroTemps locale={locale} />
+      <SectionsTemps locale={locale} />
     </>
   );
 }

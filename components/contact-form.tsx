@@ -7,10 +7,10 @@ import type { Dictionary } from "@/lib/content";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldClass =
-  "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-bone-50 outline-none transition-colors placeholder:text-bone-500/70 focus:border-ember-400/50 focus:bg-white/[0.05]";
+  "w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-ink-950 outline-none transition-colors placeholder:text-stone-400 focus:border-vert-500 focus:ring-2 focus:ring-vert-100";
 
 const labelClass =
-  "block text-xs font-medium tracking-[0.12em] text-bone-300 uppercase";
+  "block text-xs font-medium tracking-[0.12em] text-stone-500 uppercase";
 
 export function ContactForm({ form }: { form: Dictionary["contact"]["form"] }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -36,9 +36,9 @@ export function ContactForm({ form }: { form: Dictionary["contact"]["form"] }) {
 
   if (status === "sent") {
     return (
-      <div className="flex h-full min-h-80 flex-col items-center justify-center rounded-2xl border border-ember-500/25 bg-ember-500/[0.05] p-10 text-center">
-        <CheckCircle2 className="size-10 text-ember-400" strokeWidth={1.4} />
-        <p className="mt-5 max-w-sm leading-relaxed text-bone-100">
+      <div className="flex h-full min-h-80 flex-col items-center justify-center rounded-2xl border border-vert-300 bg-vert-50 p-10 text-center">
+        <CheckCircle2 className="size-10 text-vert-600" strokeWidth={1.4} />
+        <p className="mt-5 max-w-sm leading-relaxed text-ink-950">
           {form.success}
         </p>
       </div>
@@ -48,7 +48,7 @@ export function ContactForm({ form }: { form: Dictionary["contact"]["form"] }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-white/8 bg-white/[0.02] p-6 sm:p-8"
+      className="rounded-3xl border border-stone-200 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(7,7,10,0.35)] sm:p-8"
       noValidate={false}
     >
       <div className="grid gap-5 sm:grid-cols-2">
@@ -111,7 +111,7 @@ export function ContactForm({ form }: { form: Dictionary["contact"]["form"] }) {
               {form.selectPlaceholder}
             </option>
             {form.subjectOptions.map((option) => (
-              <option key={option} value={option} className="bg-ink-900">
+              <option key={option} value={option} className="bg-white">
                 {option}
               </option>
             ))}
@@ -132,7 +132,7 @@ export function ContactForm({ form }: { form: Dictionary["contact"]["form"] }) {
               {form.selectPlaceholder}
             </option>
             {form.budgetOptions.map((option) => (
-              <option key={option} value={option} className="bg-ink-900">
+              <option key={option} value={option} className="bg-white">
                 {option}
               </option>
             ))}
@@ -169,7 +169,7 @@ export function ContactForm({ form }: { form: Dictionary["contact"]["form"] }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-ember-500 to-ember-600 px-7 py-3.5 text-sm font-medium text-ink-950 shadow-[0_10px_36px_-12px_rgba(255,122,24,0.75)] transition-all hover:from-ember-400 hover:to-ember-500 disabled:cursor-not-allowed disabled:opacity-60"
+          className="group inline-flex items-center justify-center gap-2 rounded-full bg-vert-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_40px_-16px_rgba(15,133,75,0.8)] transition-colors hover:bg-vert-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "sending" ? (
             <>
@@ -185,7 +185,7 @@ export function ContactForm({ form }: { form: Dictionary["contact"]["form"] }) {
         </button>
 
         {status === "error" ? (
-          <p className="text-sm text-ember-300">{form.error}</p>
+          <p className="text-sm text-red-600">{form.error}</p>
         ) : null}
       </div>
     </form>

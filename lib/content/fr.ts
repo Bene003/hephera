@@ -2,9 +2,9 @@ import type { ServiceKey } from "../services";
 
 export const fr = {
   meta: {
-    title: "Hephera — Studio numérique | Sites web, SEO et automatisation",
+    title: "Hephera — Automatisation et agents IA | Rendez des heures à votre équipe",
     description:
-      "Studio numérique : sites web, référencement et automatisation. Des outils qui font venir des clients et rendent des heures à votre équipe.",
+      "Automatisations, agents IA et intégrations pour les PME du Québec : relances, saisies, copier-coller et rapports se font tout seuls. Votre équipe retrouve son temps.",
     ogAlt: "Hephera — studio numérique",
   },
 
@@ -285,9 +285,9 @@ export const fr = {
 
   contact: {
     eyebrow: "Contact",
-    title: "Démarrons votre projet",
+    title: "Réservons 20 minutes",
     subtitle:
-      "Décrivez-nous votre situation en quelques lignes. Nous répondons sous un jour ouvrable.",
+      "Dites-moi en quelques lignes ce qui prend du temps à votre équipe. Je vous réponds pour fixer l'appel.",
     info: {
       emailLabel: "Courriel",
       locationLabel: "Localisation",
@@ -304,10 +304,9 @@ export const fr = {
       companyPlaceholder: "Nom de votre entreprise",
       subject: "Votre besoin",
       subjectOptions: [
-        "Développement web",
-        "SEO",
-        "Automatisation & IA",
-        "Conseil",
+        "Automatiser une tâche précise",
+        "Mettre en place un agent IA",
+        "Faire le diagnostic de mon équipe",
         "Autre",
       ],
       budget: "Budget envisagé (facultatif)",
@@ -320,7 +319,7 @@ export const fr = {
       ],
       message: "Votre message",
       messagePlaceholder:
-        "Parlez-nous de votre entreprise, de votre objectif et de vos échéances…",
+        "Quelles tâches reviennent chaque semaine ? Combien de personnes s'en occupent ?",
       submit: "Envoyer la demande",
       submitting: "Envoi en cours…",
       success:

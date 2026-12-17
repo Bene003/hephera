@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { PiedTemps } from "@/components/sections/temps/sections-temps";
 import { getDictionary } from "@/lib/content";
 import { isLocale, locales, SITE_URL } from "@/lib/i18n";
 
@@ -79,7 +79,7 @@ export default async function LocaleLayout({
         <div id="page-shell" className="page-shell flex flex-1 flex-col">
           <SiteHeader locale={locale} nav={dict.nav} />
           <main className="flex-1">{children}</main>
-          <SiteFooter locale={locale} dict={dict} />
+          <PiedTemps locale={locale} />
         </div>
       </body>
     </html>
