@@ -1055,3 +1055,9 @@ html[data-vol="plonge"] .page-shell {
   .carte[open], .carte-route, .carte-ici { animation: none; }
   html[data-vol="plonge"] .page-shell { transform: none; filter: none; transition: none; }
 }
+
+/* Clients banner under the "time" hero: the list is drawn four times, the track slides by half. */
+.banderole-piste { animation: banderole 32s linear infinite; }
+.banderole:hover .banderole-piste { animation-play-state: paused; }
+@keyframes banderole { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .banderole-piste { animation: none; } }
