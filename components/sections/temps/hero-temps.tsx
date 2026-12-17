@@ -169,8 +169,8 @@ export function HeroTemps({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // No motion: show the result, hours given back.
-      setTemps(DRAIN + BASCULE + REMONTE + 200);
-      return;
+      const fixe = requestAnimationFrame(() => setTemps(DRAIN + BASCULE + REMONTE + 200));
+      return () => cancelAnimationFrame(fixe);
     }
     let id = 0;
     const tic = (maintenant: number) => {
