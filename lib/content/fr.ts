@@ -309,14 +309,6 @@ export const fr = {
         "Faire le diagnostic de mon équipe",
         "Autre",
       ],
-      budget: "Budget envisagé (facultatif)",
-      budgetOptions: [
-        "Moins de 3 000 $",
-        "3 000 $ – 8 000 $",
-        "8 000 $ – 20 000 $",
-        "Plus de 20 000 $",
-        "Je ne sais pas encore",
-      ],
       message: "Votre message",
       messagePlaceholder:
         "Quelles tâches reviennent chaque semaine ? Combien de personnes s'en occupent ?",

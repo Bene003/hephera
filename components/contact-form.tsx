@@ -96,7 +96,7 @@ export function ContactForm({ form }: { form: Dictionary["contact"]["form"] }) {
           />
         </div>
 
-        <div>
+        <div className="sm:col-span-2">
           <label className={labelClass} htmlFor="subject">
             {form.subject}
           </label>
@@ -111,27 +111,6 @@ export function ContactForm({ form }: { form: Dictionary["contact"]["form"] }) {
               {form.selectPlaceholder}
             </option>
             {form.subjectOptions.map((option) => (
-              <option key={option} value={option} className="bg-white">
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className={labelClass} htmlFor="budget">
-            {form.budget}
-          </label>
-          <select
-            id="budget"
-            name="budget"
-            defaultValue=""
-            className={`mt-2 ${fieldClass}`}
-          >
-            <option value="" disabled>
-              {form.selectPlaceholder}
-            </option>
-            {form.budgetOptions.map((option) => (
               <option key={option} value={option} className="bg-white">
                 {option}
               </option>

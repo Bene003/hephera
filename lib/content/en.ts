@@ -305,14 +305,6 @@ export const en: Dictionary = {
         "Diagnose my team's time",
         "Something else",
       ],
-      budget: "Budget range (optional)",
-      budgetOptions: [
-        "Under $3,000",
-        "$3,000 – $8,000",
-        "$8,000 – $20,000",
-        "Over $20,000",
-        "Not sure yet",
-      ],
       message: "Your message",
       messagePlaceholder:
         "Which tasks come back every week? How many people handle them?",

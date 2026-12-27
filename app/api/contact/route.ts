@@ -7,7 +7,6 @@ const MAX_LENGTHS = {
   email: 160,
   company: 160,
   subject: 80,
-  budget: 80,
   message: 4000,
 } as const;
 
@@ -66,7 +65,6 @@ export async function POST(request: Request) {
   const email = readField(body, "email");
   const company = readField(body, "company");
   const subject = readField(body, "subject");
-  const budget = readField(body, "budget");
   const message = readField(body, "message");
 
   if (!name || !EMAIL_RE.test(email) || message.length < 10) {
@@ -85,7 +83,6 @@ export async function POST(request: Request) {
       email,
       company,
       subject,
-      budget,
       message,
     });
     return NextResponse.json({ ok: true, delivered: false });
@@ -96,7 +93,6 @@ export async function POST(request: Request) {
     ["Courriel", email],
     ["Entreprise", company || "—"],
     ["Besoin", subject || "—"],
-    ["Budget", budget || "—"],
   ];
 
   const html = `
